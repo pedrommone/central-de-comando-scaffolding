@@ -6,7 +6,7 @@ Foi feito para quem não é da área de tecnologia: a pessoa nunca precisa mexer
 
 ## Dois prompts
 
-- **[INSTALAR.md](INSTALAR.md)**: para alguém que vai ter a própria central. O Claude ensina a criar o GitHub, cria a organização privada, copia esta matriz e deixa a pasta na Mesa.
+- **[INSTALAR.md](INSTALAR.md)**: para alguém que vai ter a própria central. O Claude ensina a criar o GitHub, cria a organização, faz um fork privado desta matriz e deixa a pasta na Mesa.
 - **[CONVIDAR.md](CONVIDAR.md)**: para colocar alguém numa central que já existe. Você escreve "convida a <nome>" na sua central, ela envia o convite e devolve a mensagem pronta para mandar.
 
 Os prompts são curtos de propósito: eles mandam o Claude baixar e seguir uma skill desta matriz (`geral-instalar` ou `geral-entrar-na-central`). Para melhorar a instalação, basta mudar a skill. Os prompts já enviados continuam valendo.
@@ -49,7 +49,9 @@ Ao fim de cada resposta, uma trava pede ao Claude que guarde o que ficou pendent
 
 ## Atualizações da matriz
 
-Esta matriz evolui. Cada central é uma cópia privada dela e recebe as novidades quando alguém escreve "atualiza a central da matriz". A central substitui só o núcleo e preserva os processos, o contexto, os aprendizados e as entregas da equipe.
+Esta matriz evolui. Cada central é um **fork privado** dela: um repositório privado na organização da equipe, com o mesmo histórico desta matriz, ligado a ela pelo remoto `matriz`. Quando alguém escreve "atualiza a central da matriz", as novidades entram por merge. O núcleo fica igual ao da matriz, e os processos, o contexto, os aprendizados e as entregas da equipe ficam como estão.
+
+> **Não clique em "Fork" no GitHub.** O fork de um repositório público é sempre público, e tudo o que a central guardar ficaria aberto na internet. Use o prompt de [INSTALAR.md](INSTALAR.md), que cria o fork privado do jeito certo.
 
 ## Para evoluir a matriz
 

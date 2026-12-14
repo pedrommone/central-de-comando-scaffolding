@@ -1,6 +1,6 @@
 ---
 name: geral-instalar
-description: Instala uma Central de Comando nova para uma pessoa ou empresa. Prepara o computador, cria e conecta o GitHub, cria a organização privada, copia a matriz do Pedro e deixa a pasta de trabalho na Mesa. Normalmente é baixada pelo prompt de INSTALAR.md, antes de a central existir no computador. Use também quando pedirem "monta uma central para outra empresa" ou "instala a central neste computador".
+description: Instala uma Central de Comando nova para uma pessoa ou empresa. Prepara o computador, cria e conecta o GitHub, cria a organização, faz um fork privado da matriz do Pedro e deixa a pasta de trabalho na Mesa. Normalmente é baixada pelo prompt de INSTALAR.md, antes de a central existir no computador. Use também quando pedirem "monta uma central para outra empresa" ou "instala a central neste computador".
 ---
 
 # Instalar a Central de Comando
@@ -39,23 +39,27 @@ A organização é o espaço da empresa no GitHub. A central fica nela, e não n
 6. Resolver a verificação, aceitar os termos e clicar em "Next". Na tela de convidar pessoas, clicar em "Skip this step" ou "Complete setup": a equipe entra depois, pela própria central.
 7. Confira com `gh api user/memberships/orgs/<org> --jq .role`, que deve responder `admin`. Se der erro de permissão, rode `gh auth refresh -h github.com -s read:org`, guie a autorização no site e repita.
 
-## 4. Copiar a matriz
+## 4. Fork privado da matriz na Mesa
 
-1. Rode `gh repo create <org>/central-de-comando --private --template pedrommone/central-de-comando-scaffolding`.
-2. Diga: "Criei a sua central, privada, dentro da organização."
-
-## 5. Pasta de trabalho na Mesa
+A central é um fork privado da matriz: tem o mesmo histórico, recebe as novidades do Pedro por merge e guarda os dados da empresa só na organização dela. Não use o botão "Fork" do GitHub, porque o fork de um repositório público é sempre público. Também não use "Use this template", porque a cópia perde o histórico.
 
 1. Descubra o caminho da Mesa. No Mac é `~/Desktop`. No Windows, confira se é `%USERPROFILE%\Desktop` ou se está dentro do OneDrive.
 2. Se já existir uma pasta `central-de-comando` na Mesa, pergunte antes de mexer.
-3. Rode `gh repo clone <org>/central-de-comando "<Mesa>/central-de-comando"`. Se falhar porque o repositório ainda está sendo criado, espere alguns segundos e tente de novo.
+3. Crie o repositório vazio e privado na organização: `gh repo create <org>/central-de-comando --private`.
+4. Traga a matriz com o histórico: `git clone https://github.com/pedrommone/central-de-comando-scaffolding.git "<Mesa>/central-de-comando"`.
+5. Dentro da pasta, ligue a matriz como origem das atualizações e a organização como destino:
+   - `git remote rename origin matriz`
+   - `git remote add origin https://github.com/<org>/central-de-comando.git`
+   - `git push -u origin main`
+6. Diga: "Criei a sua central, privada, dentro da organização, ligada à matriz do Pedro para receber as novidades."
 
-## 6. Conferência
+## 5. Conferência
 
 - `git -C "<Mesa>/central-de-comando" pull` funciona.
-- `gh api repos/<org>/central-de-comando --jq .permissions.admin` responde `true`.
+- `git -C "<Mesa>/central-de-comando" remote -v` mostra `origin` na organização e `matriz` no repositório do Pedro.
+- `gh api repos/<org>/central-de-comando --jq '.private,.permissions.admin'` responde `true` e `true`.
 
-## 7. Primeira conversa
+## 6. Primeira conversa
 
 Guie a pessoa:
 

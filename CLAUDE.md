@@ -101,10 +101,10 @@ Um processo pode usar skills prontas para fazer melhor uma atividade, como escre
 
 ## Núcleo e conteúdo da equipe
 
-Esta central é uma cópia da matriz do Pedro: https://github.com/pedrommone/central-de-comando-scaffolding. Os arquivos abaixo vêm da matriz e são substituídos por `/geral-atualizar-da-matriz`:
+Esta central é um fork privado da matriz do Pedro (https://github.com/pedrommone/central-de-comando-scaffolding), com o mesmo histórico. O remoto `matriz` aponta para ela, e `origin` aponta para a organização da equipe. Os arquivos abaixo vêm da matriz e são atualizados por `/geral-atualizar-da-matriz`:
 
 - `CLAUDE.md`, `README.md`, `INSTALAR.md`, `CONVIDAR.md`, `LICENSE`, `.gitignore` e `.gitattributes`
 - `.claude/settings.json` e `.claude/hooks/`
 - `.claude/skills/geral-*/`
 
-Não personalize esses arquivos. Regras e preferências da equipe vão para o `contexto.md`. Processos e skills instaladas ficam em `.claude/skills/`, com nomes que não começam com `geral-`.
+Nunca envie nada para o remoto `matriz`. Não personalize esses arquivos. Regras e preferências da equipe vão para o `contexto.md`. Processos e skills instaladas ficam em `.claude/skills/`, com nomes que não começam com `geral-`.
