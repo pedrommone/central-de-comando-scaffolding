@@ -1,12 +1,31 @@
 {
   "autoMemoryEnabled": false,
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(git pull)",
+      "Bash(git pull *)",
+      "Bash(git status)",
+      "Bash(git status *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push origin main)",
+      "Bash(git mv *)",
+      "Bash(git log *)",
+      "Bash(git diff *)",
+      "Bash(mkdir *)",
+      "Bash(ls *)"
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {
+        "matcher": "startup",
         "hooks": [
           {
             "type": "command",
-            "command": "if git pull --rebase --autostash --quiet >/dev/null 2>&1; then echo 'Central sincronizada com o GitHub.'; else echo 'Aviso: não consegui puxar as novidades do GitHub. Rode git pull --rebase --autostash antes de mexer em arquivos e, se falhar de novo, explique o problema à pessoa em linguagem simples.'; fi"
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && (git pull --rebase --autostash -q >/dev/null 2>&1 && echo 'Central sincronizada com o GitHub.' || echo 'Aviso: não consegui puxar as novidades do GitHub. Rode git pull --rebase --autostash antes de mexer em arquivos e, se falhar de novo, explique à pessoa em linguagem simples.'); echo \"Pessoa nesta sessão: $(git config user.name)\"",
+            "timeout": 30
           }
         ]
       }
@@ -16,7 +35,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/guardar-antes-de-sair.sh\""
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/guardar-antes-de-sair.sh\"",
+            "timeout": 60
           }
         ]
       }

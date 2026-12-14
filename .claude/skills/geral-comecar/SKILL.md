@@ -6,18 +6,20 @@ description: Primeira conversa de uma pessoa com a central. Explica como ela fun
 # Começar
 
 1. Rode `git pull --rebase --autostash`.
-2. Apresente a central em até quatro frases: a pessoa pede em português, a central opera as ferramentas, tudo o que é feito fica guardado para a equipe e o que se repete vira processo.
-3. Descubra quem é a pessoa pelo Git (`git config user.name`) e veja se o `contexto.md` já fala dela. Se ela chegou a uma equipe que já usa a central, mostre os processos ativos em `processos/README.md` e vá para o passo 5.
-4. Entreviste a pessoa, com no máximo duas perguntas por vez:
+2. Apresente a central em até quatro frases: a pessoa pede em português, a central opera as ferramentas, tudo o que é feito fica guardado para a equipe, e o que se repete vira processo, que melhora a cada correção.
+3. Descubra quem é a pessoa pelo Git (`git config user.name`) e veja se o `contexto.md` já fala dela.
+   - Se ela chegou a uma equipe que já usa a central, mostre em poucas linhas os processos que existem (as pastas de `.claude/skills/` que não começam com `geral-`, com a primeira frase da description de cada uma) e vá para o passo 5.
+4. Entreviste, com no máximo duas perguntas por vez:
    - nome, função e empresa ou equipe;
-   - o que faz numa semana normal;
+   - o que ela faz numa semana normal;
    - quais ferramentas e sites usa (Instagram, Canva, Drive, planilhas, e-mail...);
    - as três tarefas que mais se repetem ou mais tomam tempo;
    - como prefere receber as respostas: curtas, detalhadas ou com exemplos.
-5. Registre no `contexto.md` só o que ela confirmou. Na primeira vez da central, registre também quem é o responsável por ela.
+5. Registre no `contexto.md` só o que ela confirmou. Se for a primeira pessoa da central, registre também que ela é a responsável pela central.
 6. Sugira mapear agora a tarefa que mais se repete, com `/geral-criar-processo`.
-7. Salve um resumo em `entregas/AAAA-MM-DD-comeco-<nome>.md`, anote a chegada em `aprendizados.md` e guarde no GitHub com a mensagem `Registra a chegada de <nome>`.
-8. Termine com três dicas curtas:
+7. Salve um resumo em `entregas/AAAA-MM-DD-comeco-<nome>.md`, anote a chegada em `aprendizados.md` e guarde com a mensagem `geral: chegada de <nome>`.
+8. Termine com quatro dicas curtas:
    - "Para pedir qualquer coisa, abra o Claude nesta pasta e escreva do seu jeito."
    - "Se eu errar, me corrija. Eu anoto e não repito."
    - "Pergunte 'o que você consegue fazer?' quando quiser ideias."
+   - "Para trazer alguém da equipe, escreva 'convida a <nome>'."

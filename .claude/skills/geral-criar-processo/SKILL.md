@@ -1,59 +1,66 @@
 ---
 name: geral-criar-processo
-description: Mapeia um processo novo com a pessoa por entrevista, monta a pasta em processos/, escolhe skills de fontes confiáveis, testa uma vez de verdade, documenta o que aconteceu e as decisões e envia para o GitHub para a equipe toda usar. Use quando um pedido não tiver processo e a pessoa aceitar mapear, ou quando ela pedir "vamos mapear isso", "transforma isso em processo", "documenta como eu faço X" ou chamar /geral-criar-processo.
+description: Mapeia um processo novo com a pessoa por entrevista e cria a skill dele em .claude/skills/<area>-<processo>/. Escolhe skills de fontes confiáveis, testa uma vez de verdade, documenta o que aconteceu e as decisões e guarda para a equipe toda usar. Também renomeia, junta ou separa processos. Use quando um pedido não bater com nenhum processo e for se repetir, ou quando a pessoa disser "faço isso sempre", "toda semana eu...", "vamos mapear isso", "quero padronizar", "cria um processo para..." ou chamar /geral-criar-processo.
 ---
 
 # Criar processo
 
-Leia [CLAUDE.md](../../../CLAUDE.md), [contexto.md](../../../contexto.md) e [processos/README.md](../../../processos/README.md) antes de começar.
+A pessoa só explica o trabalho. Você decide o nome, a estrutura e os arquivos, e conta em uma frase o que fez.
 
-Exemplo de partida: a pessoa pede "vai no Instagram da empresa e cria o post de hoje" e não existe `processos/marketing-post-instagram/`.
+Exemplo de partida: a pessoa pede "vai no Instagram da empresa e cria o post de hoje" e não existe `marketing-post-instagram`.
 
-## 1. Confira se já existe
+## 1. Qual área e qual processo?
 
-Procure em `processos/` um processo que cubra o pedido, mesmo com outro nome. Se houver, melhore esse em vez de criar outro.
+- Descubra a área ou a empresa. Se o pedido não disser, pergunte com múltipla escolha usando as áreas que já existem (o começo do nome das pastas em `.claude/skills/`, menos `geral-`) e a opção "outra".
+- Vai se repetir? Se não, só faça o pedido, sem criar processo.
+- Já existe um processo parecido em outra área? Pergunte: "Uso o processo de <x> como base?". Se a resposta for sim, copie a pasta (sem as entregas) e adapte.
+- Já existe na mesma área um processo quase igual? Acrescente uma seção `## Variações` nele em vez de criar outra pasta.
 
-## 2. Entreviste
+## 2. Entender
 
-Faça no máximo duas perguntas por vez, em português simples, e não pergunte o que o `contexto.md` já responde. Descubra:
+Faça no máximo três perguntas, uma de cada vez, e não pergunte o que o `contexto.md` já responde:
 
-- o resultado esperado e um exemplo de resultado bom (um post antigo, um arquivo, um link);
-- quando acontece: todo dia, toda semana ou quando chega um pedido;
-- de onde vêm as informações: arquivos, sites, pessoas;
-- em quais ferramentas o trabalho acontece e se o Claude tem acesso a elas;
-- quem aprova antes de sair e o que pode sair sem aprovação;
-- o que nunca pode acontecer.
+1. Me mostra um exemplo real de como você faz hoje? Peça para colar o texto, mandar o arquivo ou o link.
+2. O que você precisa ter em mãos para começar?
+3. O que sai no final, para onde vai e quem aprova antes de sair?
 
-Se o Claude não tem acesso a uma ferramenta (por exemplo, publicar no Instagram), combine o que fica automático e o que a pessoa faz à mão, e anote.
+Se a ferramenta não tem acesso pelo Claude (por exemplo, publicar no Instagram), combine o que fica automático e o que a pessoa faz à mão, e anote. O resto do processo vai aparecendo com o uso.
 
-## 3. Monte a pasta
+## 3. Dar o nome
 
-Escolha o slug `<area>-<atividade>` em letras minúsculas, sem acentos, com hífens. Exemplo: `marketing-post-instagram`.
+O nome segue o formato `<area>-<processo>`, com letras minúsculas, números e hífen, sem acento nem espaço, e até 40 caracteres.
 
-Crie `processos/<slug>/processo.md` a partir de [modelo-processo.md](modelo-processo.md) e `processos/<slug>/memoria.md` a partir de [modelo-memoria.md](modelo-memoria.md). Registre o que a entrevista respondeu e deixe o processo com a situação `em teste`. Não invente passos: o que faltar vira pendência.
+- `area`: a mesma escrita que a área já usa nas outras pastas, como `marketing`, `financeiro` ou o nome curto da empresa.
+- `processo`: o que é entregue, como `post-instagram`, `proposta` ou `follow-up-leads`.
+- `geral-` é reservado ao núcleo.
+- Nunca use nome de cliente, de pessoa, data, versão ou ferramenta no nome da pasta.
 
-## 4. Escolha as skills
+## 4. Criar
 
-Para cada etapa que uma skill pronta faria melhor, use `/geral-buscar-skill`. Liste no `processo.md` as skills que o processo usa e em qual etapa.
+1. Crie a pasta `.claude/skills/<area>-<processo>/` com:
+   - o `SKILL.md`, a partir de [modelo-skill.md](modelo-skill.md);
+   - o `memoria.md`, a partir de [modelo-memoria.md](modelo-memoria.md).
+2. Escreva o `name` (igual ao nome da pasta) e a `description`. É a description que faz o Claude achar o processo sozinho. Comece pela área e pelos jeitos que as pessoas a chamam, diga o que o processo faz e dê de três a cinco jeitos reais de pedir.
+3. Preencha o que a conversa respondeu. Não invente passos: o que faltar vira pendência. Fatos sobre a empresa vão para o `contexto.md`, e não para o processo.
+4. Se a pessoa mandou um exemplo, guarde na pasta como `exemplo-*` e cite no `SKILL.md`.
+5. Para cada etapa que uma skill pronta faria melhor, use `/geral-buscar-skill` e cite a skill no passo.
 
-## 5. Teste
+A skill nova costuma aparecer sozinha na sessão. Se não aparecer, peça para a pessoa abrir uma sessão nova nesta pasta.
 
-Mostre o processo em até cinco linhas e peça para a pessoa testar agora, com um pedido real. Siga o passo a passo e salve a primeira entrega em `processos/<slug>/entregas/AAAA-MM-DD-assunto.md`.
+## 5. Testar
 
-Pergunte o que ficou bom e o que ajustar. Ajuste o `processo.md` e repita até a pessoa aprovar.
+Faça a primeira execução agora, com um pedido real, seguindo o `SKILL.md`. Salve a entrega em `entregas/AAAA-MM-DD-assunto.ext`. Pergunte o que ficou bom e o que ajustar, ajuste o `SKILL.md` e repita até a pessoa aprovar.
 
-## 6. Documente e envie
+## 6. Documentar e guardar
 
 Quando funcionar:
 
-1. Registre no `memoria.md` o que aconteceu no teste, as decisões tomadas e o porquê, com data e link para a entrega. Marque a entrega aprovada como bom exemplo.
-2. Mude a situação do processo para `ativo` e adicione uma linha na tabela de `processos/README.md`.
+1. Registre no `memoria.md` o que aconteceu no teste, as decisões e o porquê, com data e link para a entrega.
+2. Coloque a entrega aprovada em `Bons exemplos` e mude a situação para `ativo`.
 3. Anote em `aprendizados.md` que o processo foi criado.
-4. Guarde no GitHub como diz o [CLAUDE.md](../../../CLAUDE.md), com a mensagem `Cria o processo <slug>`.
+4. Guarde como diz o [CLAUDE.md](../../../CLAUDE.md), com a mensagem `<area>-<processo>: novo processo`.
 5. Diga à pessoa que o processo já vale para a equipe toda e como pedir da próxima vez.
 
-## Regras
+## Renomear, juntar ou separar
 
-- Crie processo só para o que se repete. O que acontece uma vez só vira entrega avulsa.
-- Não invente passos, fontes nem dados.
-- Não grave credenciais nem dados sensíveis.
+Só com pedido claro. Use `git mv` dentro de `.claude/skills/`, corrija o `name` e a `description`, registre a mudança no `memoria.md` e avise a pessoa.

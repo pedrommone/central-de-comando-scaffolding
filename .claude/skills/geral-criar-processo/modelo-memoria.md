@@ -1,15 +1,9 @@
-# Memória: <Nome do processo>
+# Memória: <área>-<processo>
 
-Decisões e aprendizados deste processo, do mais recente para o mais antigo. Cada item tem data, origem (quem disse ou qual entrega) e o porquê. Quando um item substitui outro, apague o antigo e diga isso no novo.
+Histórico de decisões e aprendizados deste processo, do mais recente para o mais antigo. O `SKILL.md` diz como fazer hoje. Este arquivo diz por que ficou assim.
 
-## Bons exemplos
+## AAAA-MM-DD: <assunto>
 
-- <link para uma entrega aprovada e o que ela tem de bom>
-
-## Decisões e aprendizados
-
-### AAAA-MM-DD: <assunto>
-
-- O quê: <...>
-- Por quê: <...>
-- Origem: <pessoa ou link para a entrega>
+- O quê: <o que mudou ou foi decidido>
+- Por quê: <motivo>
+- Origem: <quem disse, ou link para a entrega>

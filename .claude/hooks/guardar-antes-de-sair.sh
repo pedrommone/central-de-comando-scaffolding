@@ -1,25 +1,30 @@
 #!/usr/bin/env bash
-# Trava do fim da resposta: se ficou mudança sem guardar no GitHub, pede
-# ao Claude, uma vez, que registre os aprendizados e envie antes de parar.
+# Fim de cada resposta. Se ficou algo sem guardar no GitHub:
+# 1a vez: pede ao Claude que registre os aprendizados e guarde com uma boa mensagem.
+# 2a vez (o Claude já tentou): salva e envia sozinho, com uma mensagem genérica.
 
 entrada="$(cat)"
-
-# Já é a segunda tentativa de parar: libera para não entrar em laço.
-if printf '%s' "$entrada" | grep -q '"stop_hook_active"[[:space:]]*:[[:space:]]*true'; then
-  exit 0
-fi
-
+cd "${CLAUDE_PROJECT_DIR:-.}" 2>/dev/null || exit 0
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || exit 0
 
 pendente=""
 if [ -n "$(git status --porcelain 2>/dev/null)" ]; then
-  pendente="há arquivos alterados sem commit"
+  pendente="há arquivos alterados que não foram salvos"
 elif [ -n "$(git log '@{u}..HEAD' --oneline 2>/dev/null)" ]; then
-  pendente="há commits que ainda não foram enviados ao GitHub"
+  pendente="há alterações salvas que ainda não foram enviadas ao GitHub"
 fi
-
 [ -z "$pendente" ] && exit 0
 
-motivo="Antes de terminar: $pendente. Confira se algum aprendizado desta conversa precisa ser registrado (veja Aprender sozinha no CLAUDE.md) e guarde no GitHub como diz o CLAUDE.md. Se o trabalho ainda está no meio, diga isso à pessoa numa frase e pare."
-printf '{"decision":"block","reason":"%s"}\n' "$motivo"
+if ! printf '%s' "$entrada" | grep -q '"stop_hook_active"[[:space:]]*:[[:space:]]*true'; then
+  printf '{"decision":"block","reason":"Antes de terminar: %s. Registre os aprendizados desta conversa (veja Aprender sozinha no CLAUDE.md) e guarde como diz Como guardar, com uma mensagem que diga o que mudou."}\n' "$pendente"
+  exit 0
+fi
+
+pessoa="$(git config user.name)"
+{
+  git add -A &&
+  { git diff --cached --quiet || git commit -qm "Claude: $(date '+%Y-%m-%d %H:%M') (${pessoa:-sem nome})"; } &&
+  git pull --rebase --autostash -q &&
+  git push -q origin HEAD:main
+} >/dev/null 2>&1 || echo '{"systemMessage":"Não consegui enviar para o GitHub. O trabalho ficou salvo só neste computador e vai junto no próximo envio. Se continuar, fale com o responsável pela central."}'
 exit 0
