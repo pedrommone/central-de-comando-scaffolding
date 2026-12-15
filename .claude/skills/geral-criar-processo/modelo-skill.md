@@ -21,7 +21,7 @@ Leia o [contexto.md](../../../contexto.md) e o [memoria.md](memoria.md) antes de
 ## Passo a passo
 
 1. Confira as duas últimas entregas em `entregas/`.
-2. <Etapa de leitura longa ou de volume, se houver: passe para `geral-leitor` ou `geral-executor`>
+2. <Etapa. Se for leitura longa ou volume, anote: pode ir para um modelo menor>
 3. <Etapa>
 4. <Conferência do resultado>
 5. <Aprovação, se houver: quem aprova e como>

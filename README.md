@@ -25,7 +25,7 @@ Os prompts são curtos de propósito: eles mandam o Claude baixar e seguir uma s
 - **Pergunta com opções.** A pessoa clica na resposta em vez de escrever, na instalação e no dia a dia.
 - **Usa as ferramentas.** Faz pela ligação direta ou pelo navegador e só pede para a pessoa o que só ela pode fazer.
 - **Mostra em páginas.** Prévia, comparação, relatório e painel viram um artefato: uma página que a pessoa abre, vê e aprova. O conteúdo também fica em `entregas/`, para a equipe toda.
-- **Faz o plano render.** A conversa roda no Sonnet. Leitura longa vai para o `geral-leitor` (Haiku) e produção em volume vai para o `geral-executor` (Sonnet), cada um com a própria conversa.
+- **Faz o plano render.** A conversa roda no Sonnet, e a central é orientada a passar leitura longa e produção em volume para modelos menores.
 
 No app do Claude, o modelo da conversa é o que está na lista embaixo da caixa de texto. A instalação orienta a pessoa a escolher "Sonnet". O `"model": "sonnet"` do `settings.json` cobre quem usa pelo terminal.
 
@@ -50,7 +50,6 @@ Ao fim de cada resposta, uma trava pede ao Claude que guarde o que ficou pendent
 | `INSTALAR.md`, `CONVIDAR.md` | Os dois prompts | núcleo |
 | `.claude/settings.json` | Sincroniza ao abrir, trava de fim, permissões liberadas, modelo padrão e memória pessoal desligada | núcleo |
 | `.claude/hooks/` | Script da trava de fim | núcleo |
-| `.claude/agents/geral-*` | Os dois ajudantes que fazem a parte pesada em modelos menores | núcleo |
 | `.claude/skills/geral-*` | Instalar, criar o GitHub, entrar na central, convidar, começar, criar processo, buscar skill, revisar aprendizados e atualizar da matriz | núcleo |
 | `.claude/skills/<area>-<processo>/` | Um processo: `SKILL.md`, `memoria.md` e `entregas/` | equipe |
 | `contexto.md` | Fatos da equipe: pessoas, ferramentas, marcas, preferências | equipe |

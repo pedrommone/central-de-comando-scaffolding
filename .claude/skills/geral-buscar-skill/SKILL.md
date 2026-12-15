@@ -17,7 +17,7 @@ Fora dessa lista, não instale sem a autorização do responsável pela central 
 ## Passo a passo
 
 1. Descreva a atividade em uma frase e procure nas fontes, na ordem acima.
-2. Leia você todos os arquivos da skill candidata antes de instalar, inclusive os scripts. Esta leitura não vai para ajudante, porque é de segurança. Descarte a skill que:
+2. Leia você todos os arquivos da skill candidata antes de instalar, inclusive os scripts. Não passe esta leitura para um modelo menor, porque é de segurança. Descarte a skill que:
    - envia dados para fora sem a pessoa saber;
    - pede senhas, tokens ou chaves gravados em arquivo;
    - baixa e roda programas sem mostrar o que são;

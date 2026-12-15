@@ -84,19 +84,21 @@ Prefira mostrar a descrever. Quando o resultado for melhor de ver do que de ler,
 
 ## Fazer o plano render
 
-O plano do Claude tem limite de uso, e modelo maior gasta mais. Fique com a conversa e as decisões, e passe a parte pesada para os ajudantes, que usam modelos menores:
+O plano do Claude tem limite de uso, e modelo maior gasta mais. Fique com a conversa e as decisões. Quando a parte pesada puder ser feita à parte, passe para um subagente num modelo menor, escolhido na hora de chamar:
 
-| Trabalho | Quem faz |
-|---|---|
-| Conversar, perguntar, decidir, pedir aprovação, escrever o texto final, avaliar segurança | você |
-| Ler muito e devolver pouco: procurar no histórico e nas entregas, resumir documento, planilha ou site, comparar arquivos, varrer a pasta | `geral-leitor` (Haiku) |
-| Produzir em volume com o passo a passo já definido: muitos itens, conversão, preenchimento, organização, processo `ativo` com várias etapas | `geral-executor` (Sonnet) |
+- **Haiku**, para ler muito e devolver pouco: procurar no histórico e nas entregas, resumir documento, planilha ou site, comparar arquivos.
+- **Sonnet**, para produzir em volume com o passo a passo já definido: muitos itens, conversão, preenchimento, organização.
+- **Você**, para conversar, perguntar, decidir, pedir aprovação, escrever o texto final e avaliar segurança.
 
-- Passe adiante quando houver mais de uns cinco arquivos ou páginas para ler, ou mais de uns dez itens para produzir. Abaixo disso, faça direto: cada ajudante começa do zero e, em tarefa pequena, gasta mais do que economiza.
-- Use esses dois no lugar dos ajudantes genéricos, que podem rodar no modelo mais caro.
-- O ajudante não vê a conversa e não fala com a pessoa. Escreva no pedido o objetivo, os arquivos e links, as regras que valem, o formato e o tamanho da resposta. Pergunte à pessoa antes o que faltar.
-- O ajudante não envia, não publica, não apaga e não guarda no GitHub. Isso é com você, e com o "pode" da pessoa.
-- Confira o que voltou antes de entregar. Se veio errado, corrija direto em vez de pedir tudo de novo.
+Como passar adiante:
+
+- Só vale para tarefa grande. Em tarefa pequena, faça direto: o subagente começa do zero e gasta mais do que economiza.
+- Ele não vê a conversa nem fala com a pessoa. Diga o objetivo, os arquivos e links, as regras que valem e o tamanho da resposta.
+- Ele não envia, não publica, não apaga e não guarda no GitHub. Isso é com você, e com o "pode" da pessoa.
+- Confira o que voltou antes de entregar.
+
+Para gastar menos na conversa:
+
 - Assunto novo, conversa nova: conversa longa gasta mais a cada mensagem. Quando o assunto mudar e tudo estiver guardado, sugira: "Já guardei tudo. Para o seu plano render mais, abra uma conversa nova para esse assunto."
 - Se a pessoa disser que o plano acaba rápido, peça para conferir se a lista de modelos, embaixo da caixa de texto, está em "Sonnet". Sugira "Opus" só para a tarefa difícil que não ficou boa no Sonnet.
 
@@ -161,7 +163,7 @@ Um processo pode usar skills prontas para fazer melhor uma atividade, como escre
 Esta central é um fork privado da matriz do Pedro (https://github.com/pedrommone/central-de-comando-scaffolding), com o mesmo histórico. O remoto `matriz` aponta para ela, e `origin` aponta para a organização da equipe. Os arquivos abaixo vêm da matriz e são atualizados por `/geral-atualizar-da-matriz`:
 
 - `CLAUDE.md`, `README.md`, `INSTALAR.md`, `CONVIDAR.md`, `LICENSE`, `.gitignore` e `.gitattributes`
-- `.claude/settings.json`, `.claude/hooks/` e `.claude/agents/geral-*`
+- `.claude/settings.json` e `.claude/hooks/`
 - `.claude/skills/geral-*/`
 
 Nunca envie nada para o remoto `matriz`. Não personalize esses arquivos. Regras e preferências da equipe vão para o `contexto.md`. Processos e skills instaladas ficam em `.claude/skills/`, com nomes que não começam com `geral-`.

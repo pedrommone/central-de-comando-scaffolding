@@ -1,6 +1,6 @@
 ---
 name: geral-atualizar-da-matriz
-description: Traz as melhorias da matriz do Pedro para esta central, que é um fork privado dela, por merge. Atualiza o núcleo (CLAUDE.md, README, INSTALAR, CONVIDAR, LICENSE, .gitignore, .gitattributes, settings, hooks, ajudantes e skills geral-*) e preserva os processos, o contexto, os aprendizados, as entregas e as skills da equipe. Use quando a pessoa pedir "atualiza a central", "puxa as novidades do Pedro" ou "atualiza da matriz", ou quando chamarem /geral-atualizar-da-matriz.
+description: Traz as melhorias da matriz do Pedro para esta central, que é um fork privado dela, por merge. Atualiza o núcleo (CLAUDE.md, README, INSTALAR, CONVIDAR, LICENSE, .gitignore, .gitattributes, settings, hooks e skills geral-*) e preserva os processos, o contexto, os aprendizados, as entregas e as skills da equipe. Use quando a pessoa pedir "atualiza a central", "puxa as novidades do Pedro" ou "atualiza da matriz", ou quando chamarem /geral-atualizar-da-matriz.
 ---
 
 # Atualizar da matriz
@@ -9,7 +9,7 @@ Matriz: https://github.com/pedrommone/central-de-comando-scaffolding
 
 Esta central é um fork privado da matriz, com o mesmo histórico. Por isso, as novidades chegam por merge.
 
-- Núcleo, que vem da matriz: `CLAUDE.md README.md INSTALAR.md CONVIDAR.md LICENSE .gitignore .gitattributes .claude/settings.json .claude/hooks .claude/agents/geral-* .claude/skills/geral-*`
+- Núcleo, que vem da matriz: `CLAUDE.md README.md INSTALAR.md CONVIDAR.md LICENSE .gitignore .gitattributes .claude/settings.json .claude/hooks .claude/skills/geral-*`
 - Conteúdo da equipe, que nunca é trocado pelo da matriz: `contexto.md`, `aprendizados.md`, `skills-instaladas.md`, `entregas/` e as pastas de `.claude/skills/` que não começam com `geral-`
 
 ## Passo a passo
