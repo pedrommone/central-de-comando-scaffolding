@@ -11,16 +11,16 @@ Só quem é administrador da organização no GitHub pode convidar.
 
 1. Descubra a organização e o repositório: `gh repo view --json owner,name --jq '.owner.login + "/" + .name'`.
 2. Confira o papel de quem está pedindo: `gh api user/memberships/orgs/<org> --jq .role`. Se não for `admin`, diga quem pode convidar (veja o responsável em `contexto.md`) e pare.
-3. Se algum comando abaixo der erro de permissão, rode `gh auth refresh -h github.com -s admin:org` e guie a autorização no site: abrir https://github.com/login/device, colar o código e clicar em "Authorize".
+3. Se algum comando abaixo der erro de permissão, rode `gh auth refresh -h github.com -s admin:org` e guie a autorização: abra https://github.com/login/device para ela, passe o código e peça para clicar em "Authorize" (autorizar).
 
 ## 2. Quem será convidado
 
-Pergunte o nome da pessoa e:
+Pergunte o nome da pessoa e, com a ferramenta de perguntas, "Ela já tem conta no GitHub?" ("Não", "Sim", "Não sei"). Com "Não" ou "Não sei", use o e-mail. Você precisa de:
 
 - o nome de usuário no GitHub, se ela já tem conta; ou
 - o e-mail dela, se ainda não tem conta. O convite fica esperando até ela criar a conta com esse mesmo e-mail.
 
-Antes de enviar, confirme: "Vou convidar <nome> (<usuário ou e-mail>) para a organização <org>, com acesso de edição à central. Pode?"
+Antes de enviar, confirme com a ferramenta de perguntas: "Vou convidar <nome> (<usuário ou e-mail>) para a nossa central. Ela vai poder ver e mudar tudo o que está guardado. Pode?", com as opções "Pode" e "Ainda não".
 
 ## 3. Equipe com acesso à central
 

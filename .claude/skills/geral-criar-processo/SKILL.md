@@ -5,20 +5,20 @@ description: Mapeia um processo novo com a pessoa por entrevista e cria a skill 
 
 # Criar processo
 
-A pessoa só explica o trabalho. Você decide o nome, a estrutura e os arquivos, e conta em uma frase o que fez.
+A pessoa só explica o trabalho. Você decide o nome, a estrutura e os arquivos, e conta em uma frase o que fez, sem falar de pasta nem de arquivo. Para ela, isto é "ensinar uma tarefa à central".
 
 Exemplo de partida: a pessoa pede "vai no Instagram da empresa e cria o post de hoje" e não existe `marketing-post-instagram`.
 
 ## 1. Qual área e qual processo?
 
-- Descubra a área ou a empresa. Se o pedido não disser, pergunte com múltipla escolha usando as áreas que já existem (o começo do nome das pastas em `.claude/skills/`, menos `geral-`) e a opção "outra".
+- Descubra a área ou a empresa. Se o pedido não disser, use a ferramenta de perguntas com as áreas que já existem (o começo do nome das pastas em `.claude/skills/`, menos `geral-`) e a opção "outra".
 - Vai se repetir? Se não, só faça o pedido, sem criar processo.
 - Já existe um processo parecido em outra área? Pergunte: "Uso o processo de <x> como base?". Se a resposta for sim, copie a pasta (sem as entregas) e adapte.
 - Já existe na mesma área um processo quase igual? Acrescente uma seção `## Variações` nele em vez de criar outra pasta.
 
 ## 2. Entender
 
-Faça no máximo três perguntas, uma de cada vez, e não pergunte o que o `contexto.md` já responde:
+Faça no máximo três perguntas, uma de cada vez, com a ferramenta de perguntas sempre que der para sugerir opções, e não pergunte o que o `contexto.md` já responde:
 
 1. Me mostra um exemplo real de como você faz hoje? Peça para colar o texto, mandar o arquivo ou o link.
 2. O que você precisa ter em mãos para começar?
@@ -44,12 +44,14 @@ O nome segue o formato `<area>-<processo>`, com letras minúsculas, números e h
 3. Preencha o que a conversa respondeu. Não invente passos: o que faltar vira pendência. Fatos sobre a empresa vão para o `contexto.md`, e não para o processo.
 4. Se a pessoa mandou um exemplo, guarde na pasta como `exemplo-*` e cite no `SKILL.md`.
 5. Para cada etapa que uma skill pronta faria melhor, use `/geral-buscar-skill` e cite a skill no passo.
+6. Marque no passo a passo a etapa que pode ir para um ajudante: `geral-leitor` para leitura longa, `geral-executor` para volume. Decisão, texto final e aprovação ficam com você.
+7. Preencha "Como mostrar": se o resultado for algo que se vê, mostre numa página.
 
 A skill nova costuma aparecer sozinha na sessão. Se não aparecer, peça para a pessoa abrir uma sessão nova nesta pasta.
 
 ## 5. Testar
 
-Faça a primeira execução agora, com um pedido real, seguindo o `SKILL.md`. Salve a entrega em `entregas/AAAA-MM-DD-assunto.ext`. Pergunte o que ficou bom e o que ajustar, ajuste o `SKILL.md` e repita até a pessoa aprovar.
+Faça a primeira execução agora, com um pedido real, seguindo o `SKILL.md`. Salve a entrega em `entregas/AAAA-MM-DD-assunto.ext` e mostre como o processo diz. Pergunte o que ficou bom e o que ajustar, ajuste o `SKILL.md` e repita até a pessoa aprovar.
 
 ## 6. Documentar e guardar
 

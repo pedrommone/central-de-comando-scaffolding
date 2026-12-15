@@ -6,7 +6,8 @@ description: Revisão semanal e diagnóstico da central. Relê o que foi aprendi
 # Revisar aprendizados e diagnosticar a central
 
 1. Rode `git pull --rebase --autostash`.
-2. Leia `aprendizados.md` e veja o que mudou desde a última revisão, pelo histórico do Git e pelas entregas novas.
+2. Passe a leitura para o `geral-leitor`: peça o que mudou desde a última revisão em `aprendizados.md`, nos processos, nas entregas e no histórico do Git, mais os itens de "Saúde da pasta", numa lista de achados com o arquivo de cada um. Se houver menos de uns cinco arquivos mudados, leia direto.
+3. Com os achados na mão, abra só os arquivos que vai mudar. As decisões e as mudanças são suas.
 
 ## Aprendizados
 
@@ -42,10 +43,10 @@ Confira e, se houver problema, explique em linguagem simples e proponha a corre�
 
 ## Fechar
 
-1. Aplique sozinha o que já foi confirmado pelas pessoas e o que é só consolidação. O que for proposta (processo novo, regra que ninguém confirmou, mover ou apagar arquivos) vira pergunta, uma de cada vez.
+1. Aplique sozinha o que já foi confirmado pelas pessoas e o que é só consolidação. O que for proposta (processo novo, regra que ninguém confirmou, mover ou apagar arquivos) vira pergunta, uma de cada vez, com a ferramenta de perguntas.
 2. Atualize em `aprendizados.md` a linha "Última revisão" com a data e um resumo de até cinco itens.
 3. Guarde com a mensagem `geral: revisão semanal`.
-4. Conte à pessoa em até três frases o que melhorou e faça as perguntas pendentes.
+4. Conte à pessoa em até três frases o que melhorou, sem termo técnico, e faça as perguntas pendentes. Se ela pediu o diagnóstico, mostre numa página.
 
 ## Regras
 

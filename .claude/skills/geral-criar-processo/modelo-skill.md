@@ -21,7 +21,7 @@ Leia o [contexto.md](../../../contexto.md) e o [memoria.md](memoria.md) antes de
 ## Passo a passo
 
 1. Confira as duas últimas entregas em `entregas/`.
-2. <Etapa>
+2. <Etapa de leitura longa ou de volume, se houver: passe para `geral-leitor` ou `geral-executor`>
 3. <Etapa>
 4. <Conferência do resultado>
 5. <Aprovação, se houver: quem aprova e como>
@@ -39,6 +39,10 @@ Leia o [contexto.md](../../../contexto.md) e o [memoria.md](memoria.md) antes de
 ## Bons exemplos
 
 - <Link para uma entrega aprovada e o que ela tem de bom. Sem entrega aprovada, deixe sem link.>
+
+## Como mostrar
+
+<Página (artefato), se o resultado for melhor de ver do que de ler, ou texto. Se a mesma página é atualizada toda vez, deixe o link aqui.>
 
 ## Entrega
 

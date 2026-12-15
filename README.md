@@ -19,6 +19,16 @@ Os prompts são curtos de propósito: eles mandam o Claude baixar e seguir uma s
 4. Se já existe um processo para o pedido, a central segue esse processo. Se não existe, propõe mapear junto: entrevista a pessoa, cria o processo como skill, escolhe skills de fontes confiáveis e testa com um pedido real.
 5. Quando funciona, a central documenta o que aconteceu e as decisões e envia para o GitHub. A partir daí, o processo vale para a equipe toda.
 
+## Jeito de trabalhar
+
+- **Fala simples.** Um passo por vez, com palavras do dia a dia, sem comando, caminho de arquivo nem termo técnico.
+- **Pergunta com opções.** A pessoa clica na resposta em vez de escrever, na instalação e no dia a dia.
+- **Usa as ferramentas.** Faz pela ligação direta ou pelo navegador e só pede para a pessoa o que só ela pode fazer.
+- **Mostra em páginas.** Prévia, comparação, relatório e painel viram um artefato: uma página que a pessoa abre, vê e aprova. O conteúdo também fica em `entregas/`, para a equipe toda.
+- **Faz o plano render.** A conversa roda no Sonnet. Leitura longa vai para o `geral-leitor` (Haiku) e produção em volume vai para o `geral-executor` (Sonnet), cada um com a própria conversa.
+
+No app do Claude, o modelo da conversa é o que está na lista embaixo da caixa de texto. A instalação orienta a pessoa a escolher "Sonnet". O `"model": "sonnet"` do `settings.json` cobre quem usa pelo terminal.
+
 ## Aprendizado automático
 
 As pessoas não precisam saber pedir "salva isso". A central percebe sozinha correções, preferências, fatos novos, falhas e pedidos repetidos, registra cada um no lugar certo e avisa em uma frase. Quando não fica claro se é regra, ela pergunta: "Isso vale sempre ou foi só desta vez?".
@@ -38,8 +48,9 @@ Ao fim de cada resposta, uma trava pede ao Claude que guarde o que ficou pendent
 |---|---|---|
 | `CLAUDE.md` | As regras de como a central age | núcleo |
 | `INSTALAR.md`, `CONVIDAR.md` | Os dois prompts | núcleo |
-| `.claude/settings.json` | Sincroniza ao abrir, trava de fim, permissões liberadas e memória pessoal desligada | núcleo |
+| `.claude/settings.json` | Sincroniza ao abrir, trava de fim, permissões liberadas, modelo padrão e memória pessoal desligada | núcleo |
 | `.claude/hooks/` | Script da trava de fim | núcleo |
+| `.claude/agents/geral-*` | Os dois ajudantes que fazem a parte pesada em modelos menores | núcleo |
 | `.claude/skills/geral-*` | Instalar, criar o GitHub, entrar na central, convidar, começar, criar processo, buscar skill, revisar aprendizados e atualizar da matriz | núcleo |
 | `.claude/skills/<area>-<processo>/` | Um processo: `SKILL.md`, `memoria.md` e `entregas/` | equipe |
 | `contexto.md` | Fatos da equipe: pessoas, ferramentas, marcas, preferências | equipe |

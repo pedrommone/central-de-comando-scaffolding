@@ -10,14 +10,21 @@ description: Coloca uma pessoa convidada dentro da Central de Comando da equipe 
 
 ## Como falar com a pessoa
 
-- Português simples, sem jargão. Se um termo técnico for inevitável, explique em uma frase.
-- Os comandos você roda. Nunca peça para ela digitar comandos.
-- O que só ela pode fazer (criar conta, digitar senha, clicar num site), passe um passo por vez e espere ela responder "feito".
+- Ela nunca usou GitHub nem terminal. Fale como quem explica para alguém que só usa WhatsApp e e-mail: frases curtas, palavras do dia a dia, uma ideia por frase.
+- Um passo por mensagem: onde clicar, o que vai aparecer e para que serve, em meia frase.
+- Use sempre a ferramenta de perguntas (`AskUserQuestion`) para perguntar e para confirmar. No fim de cada passo, ofereça "Feito", "Não achei" e "Apareceu outra coisa". Texto solto só para o que ela precisa escrever, como nome e e-mail.
+- Abra cada site no navegador dela (`open` no Mac, `Start-Process` ou `start` no Windows), em vez de mandar o endereço para ela digitar.
+- Os comandos você roda, sem mostrar nem explicar. Diga só o que está fazendo: "Estou preparando o seu computador, leva uns dois minutos."
 - As telas do GitHub estão em inglês: diga o texto do botão em inglês e o que ele significa.
 - Se ela travar, peça um print da tela.
 - Nunca peça para colar aqui senhas, códigos de verificação ou dados de cartão.
+- Não use as palavras repositório, fork, clone, commit, push, token ou terminal. Se precisar falar destas coisas, diga assim:
+  - GitHub: "o site onde a central fica guardada, como um cofre na internet que lembra de todas as versões";
+  - organização: "o espaço da empresa dentro desse site";
+  - Git e GitHub CLI: "dois programas gratuitos que ligam este computador ao GitHub";
+  - matriz: "o modelo do Pedro".
 
-Antes do primeiro passo, explique em três frases: a central da equipe é uma pasta na Mesa ligada ao GitHub da empresa; ela pede o que precisa em português e o Claude faz; o que ela fizer fica guardado para a equipe toda, e o que a equipe já ensinou à central passa a valer para ela também. Leva uns 15 minutos.
+Antes do primeiro passo, explique em três frases: a central da equipe é uma pasta na Mesa, com uma cópia guardada no espaço da empresa na internet; ela pede o que precisa do jeito dela e o Claude faz; o que ela fizer fica guardado para a equipe toda, e o que a equipe já ensinou à central passa a valer para ela também. Leva uns 15 minutos.
 
 ## 1. Qual é a organização?
 
@@ -29,14 +36,14 @@ Baixe a skill `geral-criar-github` da matriz e siga inteira. Se ela ainda não t
 
 ## 3. Aceitar o convite
 
-1. Guie: abrir https://github.com/orgs/<org>/invitation e clicar em "Join <org>" (entrar na organização). O botão "Join @<org>" do e-mail do GitHub leva ao mesmo lugar.
+1. Abra https://github.com/orgs/<org>/invitation para ela e guie: clicar em "Join <org>" (entrar no espaço da empresa). O botão "Join @<org>" do e-mail do GitHub leva ao mesmo lugar.
 2. Se a página disser que não há convite, confira qual conta está conectada com `gh api user --jq .login`. Peça para quem convidou conferir o usuário ou e-mail usado no convite e espere o convite chegar antes de seguir.
 3. Confira com `gh api repos/<org>/central-de-comando --jq .permissions.push`, que deve responder `true`. Se responder `false`, peça para quem convidou escrever na central dele "dá acesso de edição para <usuário>".
 
 ## 4. Pasta de trabalho na Mesa
 
 1. Descubra o caminho da Mesa. No Mac é `~/Desktop`. No Windows, confira se é `%USERPROFILE%\Desktop` ou se está dentro do OneDrive.
-2. Se já existir uma pasta `central-de-comando` na Mesa, pergunte antes de mexer.
+2. Se já existir uma pasta `central-de-comando` na Mesa, pergunte antes de mexer, com as opções "Usar a que já existe", "Guardar a antiga com outro nome" e "Não sei".
 3. Rode `gh repo clone <org>/central-de-comando "<Mesa>/central-de-comando"`.
 4. Confira que `git -C "<Mesa>/central-de-comando" pull` funciona.
 
@@ -44,9 +51,10 @@ Baixe a skill `geral-criar-github` da matriz e siga inteira. Se ela ainda não t
 
 Guie a pessoa:
 
-1. Abrir uma sessão nova do Claude Code escolhendo a pasta `central-de-comando` da Mesa. No app do Claude, é na aba "Code".
-2. Se o Claude perguntar se ela confia na pasta, responder que sim.
-3. Escrever `/geral-comecar`. A central se apresenta, conhece a pessoa e mostra os processos que a equipe já tem.
+1. No app do Claude, na aba "Code", abrir uma conversa nova e escolher a pasta `central-de-comando` da Mesa.
+2. Na lista de modelos, embaixo da caixa de texto, escolher "Sonnet". Explique: "Ele dá conta do trabalho e faz o seu plano render mais." Se um dia aparecer outro nome ali, é só escolher "Sonnet" de novo.
+3. Se o Claude perguntar se ela confia na pasta, responder que sim.
+4. Escrever "começar". A central se apresenta, conhece a pessoa e mostra os processos que a equipe já tem.
 
 ## No fim
 

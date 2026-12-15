@@ -2,8 +2,10 @@
 # Fim de cada resposta. Se ficou algo sem guardar no GitHub:
 # 1a vez: pede ao Claude que registre os aprendizados e guarde com uma boa mensagem.
 # 2a vez (o Claude já tentou): salva e envia sozinho, com uma mensagem genérica.
+# Se um ajudante ainda está trabalhando, espera: a trava roda de novo quando ele terminar.
 
 entrada="$(cat)"
+printf '%s' "$entrada" | grep -Eq '"type"[[:space:]]*:[[:space:]]*"subagent"' && exit 0
 cd "${CLAUDE_PROJECT_DIR:-.}" 2>/dev/null || exit 0
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || exit 0
 
@@ -26,5 +28,5 @@ pessoa="$(git config user.name)"
   { git diff --cached --quiet || git commit -qm "Claude: $(date '+%Y-%m-%d %H:%M') (${pessoa:-sem nome})"; } &&
   git pull --rebase --autostash -q &&
   git push -q origin HEAD:main
-} >/dev/null 2>&1 || echo '{"systemMessage":"Não consegui enviar para o GitHub. O trabalho ficou salvo só neste computador e vai junto no próximo envio. Se continuar, fale com o responsável pela central."}'
+} >/dev/null 2>&1 || echo '{"systemMessage":"Não consegui guardar na internet agora. O trabalho está salvo neste computador e vai junto da próxima vez. Se continuar, fale com o responsável pela central."}'
 exit 0

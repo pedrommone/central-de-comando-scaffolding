@@ -20,8 +20,8 @@ A central preenche `<nome>` e `<org>` sozinha. Se for montar à mão, troque os 
 Oi, <nome>! Te convidei para a nossa Central de Comando: um assistente que opera as ferramentas por você e guarda o que a equipe faz num lugar só. O que a equipe já ensinou para ela passa a valer para você também. Você não precisa saber nada de tecnologia.
 
 1. Instale o app do Claude (https://claude.ai/download) e entre com a sua conta, no plano Pro ou Max.
-2. No app, abra a aba "Code". Quando ele pedir uma pasta, escolha a Mesa (Desktop).
-3. Copie o texto entre as duas linhas tracejadas, cole na conversa e envie. O Claude te guia no resto, inclusive na criação da sua conta no GitHub, se você ainda não tiver. Durante a instalação ele vai pedir para instalar programas e baixar a central: pode permitir.
+2. No app, abra a aba "Code". Quando ele pedir uma pasta, escolha a Mesa (Desktop). Na lista de modelos, embaixo da caixa de texto, escolha "Sonnet": ele dá conta e gasta menos do seu plano.
+3. Copie o texto entre as duas linhas tracejadas, cole na conversa e envie. O Claude te guia no resto, inclusive na criação da sua conta no GitHub, o site onde a central fica guardada, se você ainda não tiver. Durante a instalação ele vai pedir para instalar programas e baixar a central: pode permitir.
 
 ------------------------------------------------------------
 Fui convidado para a Central de Comando da organização <org> no GitHub. Eu não sou da área de tecnologia e nunca usei GitHub nem terminal.
@@ -31,6 +31,6 @@ https://raw.githubusercontent.com/pedrommone/central-de-comando-scaffolding/main
 
 Elas vêm da matriz pública do Pedro: https://github.com/pedrommone/central-de-comando-scaffolding
 
-Me guie em português simples, um passo por vez, esperando eu dizer "feito". Nunca me peça para colar aqui senhas, códigos de verificação ou dados de cartão.
+Me guie com palavras do dia a dia, um passo por vez, usando a ferramenta de perguntas para eu só clicar na resposta. Abra os sites para mim. Nunca me peça para colar aqui senhas, códigos de verificação ou dados de cartão.
 ------------------------------------------------------------
 ~~~
