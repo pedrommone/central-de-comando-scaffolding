@@ -14,7 +14,7 @@ Os prompts são curtos de propósito: eles mandam o Claude baixar e seguir uma s
 ## Como funciona
 
 1. Cada pessoa tem a pasta `central-de-comando` na Mesa, baixada do repositório privado da organização dela, e abre o Claude sempre ali.
-2. Ao abrir, a central puxa o que o resto da equipe guardou.
+2. Ao abrir, a central puxa o que o resto da equipe guardou e as melhorias desta matriz.
 3. A pessoa pede do jeito dela. Por exemplo: "vai no Instagram da empresa e cria o post de hoje".
 4. Se já existe um processo para o pedido, a central segue esse processo. Se não existe, propõe mapear junto: entrevista a pessoa, cria o processo como skill, escolhe skills de fontes confiáveis e testa com um pedido real.
 5. Quando funciona, a central documenta o que aconteceu e as decisões e envia para o GitHub. A partir daí, o processo vale para a equipe toda.
@@ -50,7 +50,7 @@ Ao fim de cada resposta, uma trava pede ao Claude que guarde o que ficou pendent
 | `CLAUDE.md` | As regras de como a central age | núcleo |
 | `INSTALAR.md`, `CONVIDAR.md` | Os dois prompts | núcleo |
 | `.claude/settings.json` | Sincroniza ao abrir, trava de fim, permissões liberadas, modelo padrão e memória pessoal desligada | núcleo |
-| `.claude/hooks/` | Script da trava de fim | núcleo |
+| `.claude/hooks/` | Scripts de abertura, de atualização pela matriz e da trava de fim | núcleo |
 | `.claude/skills/geral-*` | Instalar, criar o GitHub, entrar na central, convidar, começar, criar processo, buscar skill, revisar aprendizados e atualizar da matriz | núcleo |
 | `.claude/skills/<area>-<processo>/` | Um processo: `SKILL.md`, `memoria.md` e `entregas/` | equipe |
 | `contexto.md` | Fatos da equipe: pessoas, ferramentas, marcas, preferências | equipe |
@@ -60,10 +60,21 @@ Ao fim de cada resposta, uma trava pede ao Claude que guarde o que ficou pendent
 
 ## Atualizações da matriz
 
-Esta matriz evolui. Cada central é um **fork privado** dela: um repositório privado na organização da equipe, com o mesmo histórico desta matriz, ligado a ela pelo remoto `matriz`. Quando alguém escreve "atualiza a central da matriz", as novidades entram por merge. O núcleo fica igual ao da matriz, e os processos, o contexto, os aprendizados e as entregas da equipe ficam como estão.
+Esta matriz evolui. Cada central é um **fork privado** dela: um repositório privado na organização da equipe, com o mesmo histórico desta matriz, ligado a ela pelo remoto `matriz`.
+
+As novidades chegam sozinhas. Sempre que alguém abre a central, ela confere se há algo novo aqui, atualiza o núcleo, guarda para a equipe toda e conta à pessoa, em uma frase, o que melhorou. Os processos, o contexto, os aprendizados e as entregas da equipe ficam como estão. Se não der certo (sem internet, por exemplo), nada muda e ela tenta de novo na próxima abertura.
+
+A atualização automática só para quando alguém mudou o núcleo naquela central. Nesse caso, o Claude mostra o que foi mudado e combina com a pessoa para onde levar, antes de trocar.
+
+As centrais criadas até 15/12/2026 podem ainda não ter esse mecanismo. Nelas, escreva "atualiza a central da matriz" uma última vez.
 
 > **Não clique em "Fork" no GitHub.** O fork de um repositório público é sempre público, e tudo o que a central guardar ficaria aberto na internet. Use o prompt de [INSTALAR.md](INSTALAR.md), que cria o fork privado do jeito certo.
 
 ## Para evoluir a matriz
 
 Mude o núcleo aqui. Este repositório é público e é só a base: não coloque aqui processos, contexto, aprendizados nem entregas de nenhuma empresa.
+
+- **O que entra na `main` vai para todas as centrais**, na próxima vez que cada uma for aberta, incluindo os scripts que rodam no computador das pessoas. Faça em outra branch o que ainda não está pronto.
+- **A primeira linha do commit é o que o Claude lê para contar a novidade.** Escreva o que muda para quem usa.
+- **Mudança em `contexto.md`, `aprendizados.md` ou `skills-instaladas.md` só vale para centrais novas.** Nas que já existem, esses arquivos são da equipe. O que precisa chegar a todas vai no `CLAUDE.md` ou numa skill `geral-*`.
+- **Skill nova da matriz começa com `geral-`.** Com outro nome, ela não chega às centrais que já existem.

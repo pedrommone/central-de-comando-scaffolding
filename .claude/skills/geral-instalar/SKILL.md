@@ -82,4 +82,4 @@ Diga, em até quatro frases:
 - Para pedir qualquer coisa, abra o Claude na pasta `central-de-comando` da Mesa e escreva do seu jeito.
 - Se a central errar, corrija: ela anota e não repete.
 - Para trazer alguém da equipe, escreva na central "convida a <nome>".
-- Quando o Pedro avisar que tem novidade, escreva "atualiza a central".
+- As melhorias do Pedro chegam sozinhas quando você abre a central. Não precisa fazer nada.
