@@ -2,7 +2,7 @@
 
 Modelo para montar uma Central de Comando: uma pasta de trabalho onde a pessoa pede em português e o Claude opera as ferramentas por ela. Tudo o que é feito, decidido e aprendido fica guardado no GitHub, e o contexto deixa de ficar com cada pessoa e passa a ser da equipe.
 
-Foi feito para quem não é da área de tecnologia: a pessoa nunca precisa mexer em Git, terminal nem nuvem.
+Foi feito para quem não é da área de tecnologia, como arquitetos e advogados: a pessoa nunca precisa mexer em Git, terminal nem nuvem.
 
 ## Dois prompts
 
@@ -26,6 +26,7 @@ Os prompts são curtos de propósito: eles mandam o Claude baixar e seguir uma s
 - **Usa as ferramentas.** Faz pela ligação direta ou pelo navegador e só pede para a pessoa o que só ela pode fazer.
 - **Mostra em páginas.** Prévia, comparação, relatório e painel viram um artefato: uma página que a pessoa abre, vê e aprova. O conteúdo também fica em `entregas/`, para a equipe toda.
 - **Faz o plano render.** A conversa roda no Sonnet, e a central é orientada a passar leitura longa e produção em volume para modelos menores.
+- **Divide o que é grande.** Tarefa com dezenas de itens vira microtarefas. A central testa com uma amostra e sugere um workflow dinâmico, avisando que gasta mais do plano.
 
 No app do Claude, o modelo da conversa é o que está na lista embaixo da caixa de texto. A instalação orienta a pessoa a escolher "Sonnet". O `"model": "sonnet"` do `settings.json` cobre quem usa pelo terminal.
 

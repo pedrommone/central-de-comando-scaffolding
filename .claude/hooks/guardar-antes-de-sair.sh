@@ -2,10 +2,10 @@
 # Fim de cada resposta. Se ficou algo sem guardar no GitHub:
 # 1a vez: pede ao Claude que registre os aprendizados e guarde com uma boa mensagem.
 # 2a vez (o Claude já tentou): salva e envia sozinho, com uma mensagem genérica.
-# Se um subagente ainda está trabalhando, espera: a trava roda de novo quando ele terminar.
+# Se um subagente ou workflow ainda está trabalhando, espera: a trava roda de novo quando ele terminar.
 
 entrada="$(cat)"
-printf '%s' "$entrada" | grep -Eq '"type"[[:space:]]*:[[:space:]]*"subagent"' && exit 0
+printf '%s' "$entrada" | grep -Eq '"type"[[:space:]]*:[[:space:]]*"(subagent|workflow)"' && exit 0
 cd "${CLAUDE_PROJECT_DIR:-.}" 2>/dev/null || exit 0
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || exit 0
 

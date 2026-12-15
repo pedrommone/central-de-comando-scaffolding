@@ -44,7 +44,7 @@ O nome segue o formato `<area>-<processo>`, com letras minúsculas, números e h
 3. Preencha o que a conversa respondeu. Não invente passos: o que faltar vira pendência. Fatos sobre a empresa vão para o `contexto.md`, e não para o processo.
 4. Se a pessoa mandou um exemplo, guarde na pasta como `exemplo-*` e cite no `SKILL.md`.
 5. Para cada etapa que uma skill pronta faria melhor, use `/geral-buscar-skill` e cite a skill no passo.
-6. Se houver uma etapa de leitura longa ou de volume, anote nela que pode ir para um modelo menor (veja Fazer o plano render no [CLAUDE.md](../../../CLAUDE.md)).
+6. Se houver uma etapa de leitura longa ou de volume, anote nela que pode ir para um modelo menor (veja Fazer o plano render no [CLAUDE.md](../../../CLAUDE.md)). Se o processo roda sobre dezenas de itens, anote também como dividir: qual é a microtarefa e qual é o formato da resposta (veja Tarefas muito grandes).
 7. Preencha "Como mostrar": se o resultado for algo que se vê, mostre numa página.
 
 A skill nova costuma aparecer sozinha na sessão. Se não aparecer, peça para a pessoa abrir uma sessão nova nesta pasta.
