@@ -1,13 +1,17 @@
 ---
 name: geral-atualizar-da-matriz
-description: Traz as melhorias da matriz do Pedro para esta central, que é um fork privado dela. Atualiza o núcleo (CLAUDE.md, README, INSTALAR, CONVIDAR, LICENSE, .gitignore, .gitattributes, settings, hooks e skills geral-*) e preserva os processos, o contexto, os aprendizados, as entregas e as skills da equipe. A central já faz isso sozinha ao abrir. Use quando a pessoa pedir "atualiza a central", "puxa as novidades do Pedro" ou "atualiza da matriz", quando o aviso de abertura disser que o núcleo foi mudado nesta central, ou quando chamarem /geral-atualizar-da-matriz.
+description: Traz as melhorias da matriz do Pedro para esta central, que é um fork privado dela. Atualiza o núcleo (CLAUDE.md, README, INSTALAR, CONVIDAR, LICENSE, .gitignore, .gitattributes, settings, hooks e skills geral-*) e preserva os processos, o contexto, os aprendizados, as entregas e as skills da equipe. A central já faz isso sozinha ao abrir. Use quando a pessoa pedir "atualiza a central", "puxa as novidades do Pedro" ou "atualiza da matriz", perguntar "a central está atualizada?", quando ela aceitar a sugestão de atualizar, ou quando chamarem /geral-atualizar-da-matriz.
 ---
 
 # Atualizar da matriz
 
 Matriz: https://github.com/pedrommone/central-de-comando-scaffolding
 
-Ao abrir a sessão, a central já tenta se atualizar sozinha com `.claude/hooks/atualizar-da-matriz.sh`. Esta skill serve para quando a pessoa pede na hora e para quando a atualização automática parou porque alguém mudou o núcleo aqui.
+Ao abrir a sessão, a central já tenta se atualizar sozinha com `.claude/hooks/atualizar-da-matriz.sh`. Esta skill serve para quando a pessoa pede na hora e para quando algo impediu a atualização automática.
+
+Se algo impedir, o aviso de abertura diz o motivo e manda sugerir a atualização, no máximo uma vez por semana. Se a pessoa escolher "Outro dia", não insista.
+
+O último commit recebido da matriz fica anotado em `.claude/versao-da-matriz`, com a data e a novidade. O script compara essa anotação com a matriz para saber se algo mudou. Não edite esse arquivo. Se ele não existir, a central ainda não recebeu nenhuma atualização, e vale o histórico.
 
 - Conteúdo da equipe, que nunca é trocado: `contexto.md`, `aprendizados.md`, `skills-instaladas.md`, `entregas/`, as pastas de `.claude/skills/` que não começam com `geral-` e qualquer arquivo que só existe aqui.
 - Núcleo, que fica igual ao da matriz: todo o resto que vem dela.

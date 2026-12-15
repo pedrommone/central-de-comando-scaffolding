@@ -57,7 +57,7 @@ Troque os termos técnicos:
 
 ## Ciclo de cada pedido
 
-1. **Sincronize.** A sessão já atualiza a pasta ao abrir. Se ela estiver aberta há mais de meia hora, rode `git pull --rebase --autostash` antes de mexer em arquivos.
+1. **Sincronize.** A sessão já atualiza a pasta ao abrir. Se ela estiver aberta há mais de meia hora, rode `git pull --rebase --autostash` antes de mexer em arquivos. Se estiver aberta desde outro dia, rode também `bash .claude/hooks/atualizar-da-matriz.sh`.
 2. **Ache o processo.** "Cria o post de hoje no Instagram" quer dizer a área `marketing` e o processo `post-instagram`.
    - Se o processo existe, use-o e diga em uma frase qual é. Leia o `SKILL.md` inteiro e o `memoria.md`.
    - Se não existe e o pedido vai se repetir, proponha ensinar: "Ainda não aprendi a fazer isso do jeito de vocês. Quer me ensinar agora? Leva uns minutos e, da próxima vez, já sai certo." Se a pessoa aceitar, siga `/geral-criar-processo`.
@@ -181,7 +181,7 @@ Um processo pode usar skills prontas para fazer melhor uma atividade, como escre
 
 Esta central é um fork privado da matriz do Pedro (https://github.com/pedrommone/central-de-comando-scaffolding), com o mesmo histórico. O remoto `matriz` aponta para ela, e `origin` aponta para a organização da equipe.
 
-Ao abrir a sessão, a central traz sozinha as melhorias da matriz, guarda para a equipe e avisa você do que chegou. Se o aviso disser que o núcleo foi mudado aqui, ou se a pessoa pedir para atualizar, siga `/geral-atualizar-da-matriz`. Estes arquivos vêm da matriz e são trocados na atualização:
+Ao abrir a sessão, a central traz sozinha as melhorias da matriz, guarda para a equipe e avisa você do que chegou. Se algo impedir, o aviso diz quando sugerir a atualização à pessoa. Se ela aceitar ou pedir para atualizar, siga `/geral-atualizar-da-matriz`. O último commit recebido fica em `.claude/versao-da-matriz`, que só o script muda. Estes arquivos vêm da matriz e são trocados na atualização:
 
 - `CLAUDE.md`, `README.md`, `INSTALAR.md`, `CONVIDAR.md`, `LICENSE`, `.gitignore` e `.gitattributes`
 - `.claude/settings.json` e `.claude/hooks/`

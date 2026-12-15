@@ -57,6 +57,8 @@ A central é um fork privado da matriz: tem o mesmo histórico, recebe as novida
 5. Dentro da pasta, ligue a matriz como origem das atualizações e a organização como destino:
    - `git remote rename origin matriz`
    - `git remote add origin https://github.com/<org>/central-de-comando.git`
+   - `git log -1 --format='commit: %H%ndata: %cs%nnovidade: %s' > .claude/versao-da-matriz`, que anota de qual versão da matriz ela partiu
+   - `git add .claude/versao-da-matriz` e `git commit -m "geral: central criada a partir da matriz"`
    - `git push -u origin main`
 6. Diga: "A sua central está pronta. Ela é privada: só você e quem você convidar conseguem ver."
 

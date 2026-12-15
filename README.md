@@ -51,6 +51,7 @@ Ao fim de cada resposta, uma trava pede ao Claude que guarde o que ficou pendent
 | `INSTALAR.md`, `CONVIDAR.md` | Os dois prompts | núcleo |
 | `.claude/settings.json` | Sincroniza ao abrir, trava de fim, permissões liberadas, modelo padrão e memória pessoal desligada | núcleo |
 | `.claude/hooks/` | Scripts de abertura, de atualização pela matriz e da trava de fim | núcleo |
+| `.claude/versao-da-matriz` | Último commit recebido desta matriz, com a data. Só existe nas centrais | automático |
 | `.claude/skills/geral-*` | Instalar, criar o GitHub, entrar na central, convidar, começar, criar processo, buscar skill, revisar aprendizados e atualizar da matriz | núcleo |
 | `.claude/skills/<area>-<processo>/` | Um processo: `SKILL.md`, `memoria.md` e `entregas/` | equipe |
 | `contexto.md` | Fatos da equipe: pessoas, ferramentas, marcas, preferências | equipe |
@@ -64,7 +65,9 @@ Esta matriz evolui. Cada central é um **fork privado** dela: um repositório pr
 
 As novidades chegam sozinhas. Sempre que alguém abre a central, ela confere se há algo novo aqui, atualiza o núcleo, guarda para a equipe toda e conta à pessoa, em uma frase, o que melhorou. Os processos, o contexto, os aprendizados e as entregas da equipe ficam como estão. Se não der certo (sem internet, por exemplo), nada muda e ela tenta de novo na próxima abertura.
 
-A atualização automática só para quando alguém mudou o núcleo naquela central. Nesse caso, o Claude mostra o que foi mudado e combina com a pessoa para onde levar, antes de trocar.
+Para saber se algo mudou, cada central guarda em `.claude/versao-da-matriz` o último commit que recebeu daqui.
+
+Se algo impedir a atualização, como alguém ter mudado o núcleo naquela central, o Claude sugere atualizar, no máximo uma vez por semana. Se a pessoa aceitar, ele mostra o que foi mudado e combina para onde levar, antes de trocar.
 
 As centrais criadas até 15/12/2026 podem ainda não ter esse mecanismo. Nelas, escreva "atualiza a central da matriz" uma última vez.
 

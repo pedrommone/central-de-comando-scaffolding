@@ -13,7 +13,7 @@ cd "${CLAUDE_PROJECT_DIR:-.}" 2>/dev/null || exit 0
 aviso="$(
   if git pull --rebase --autostash -q >/dev/null 2>&1; then
     echo "Central sincronizada com o GitHub."
-    bash .claude/hooks/atualizar-da-matriz.sh 2>/dev/null
+    bash .claude/hooks/atualizar-da-matriz.sh ao-abrir 2>/dev/null
   else
     echo "Aviso: não consegui puxar as novidades do GitHub. Rode git pull --rebase --autostash antes de mexer em arquivos e, se falhar de novo, explique à pessoa em linguagem simples."
   fi
