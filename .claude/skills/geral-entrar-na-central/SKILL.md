@@ -8,6 +8,13 @@ description: Coloca uma pessoa convidada dentro da Central de Comando da equipe 
 - Matriz: https://github.com/pedrommone/central-de-comando-scaffolding
 - Outras skills da matriz, para baixar com `curl -fsSL`: `https://raw.githubusercontent.com/pedrommone/central-de-comando-scaffolding/main/.claude/skills/<skill>/SKILL.md`
 
+## A central já existe
+
+A equipe já tem o repositório dela no GitHub, com os processos, o contexto e as entregas. A pessoa entra **nesse mesmo repositório**.
+
+- Nunca crie repositório nem organização, não siga `geral-instalar` e não use a matriz como pasta de trabalho.
+- Se o repositório não abrir ou responder que não existe, é falta de acesso, e não falta de central. Resolva com quem convidou (passo 3) e espere.
+
 ## Como falar com a pessoa
 
 - Ela nunca usou GitHub nem terminal. Fale como quem explica para alguém que só usa WhatsApp e e-mail: frases curtas, palavras do dia a dia, uma ideia por frase.
@@ -30,7 +37,9 @@ Antes do primeiro passo, explique em três frases: a central da equipe é uma pa
 
 O prompt do convite traz o nome da organização (`<org>`). Se não trouxer, pergunte quem convidou e peça o nome que aparece no e-mail do GitHub ("invited you to join the <org> organization").
 
-O prompt também diz qual conta do GitHub usar:
+O prompt também traz o endereço da central, `https://github.com/<org>/<repo>`. Se for um convite antigo, sem endereço, o `<repo>` é `central-de-comando`.
+
+E diz qual conta do GitHub usar:
 
 - **uma conta só dela**, ou nada escrito: siga todos os passos;
 - **a mesma conta da equipe** (`<usuario>`): ela não cria conta nem recebe convite. Quem convidou libera este computador de longe.
@@ -50,14 +59,14 @@ Com a mesma conta da equipe, não há convite: faça só o item 3.
 
 1. Abra https://github.com/orgs/<org>/invitation para ela e guie: clicar em "Join <org>" (entrar no espaço da empresa). O botão "Join @<org>" do e-mail do GitHub leva ao mesmo lugar.
 2. Se a página disser que não há convite, confira qual conta está conectada com `gh api user --jq .login`. Peça para quem convidou conferir o usuário ou e-mail usado no convite e espere o convite chegar antes de seguir.
-3. Confira com `gh api repos/<org>/central-de-comando --jq .permissions.push`, que deve responder `true`. Se responder `false`, peça para quem convidou escrever na central dele "dá acesso de edição para <usuário>". Com a conta da equipe, se não responder `true`, confira com `gh api user --jq .login` se a conta ligada é mesmo a da equipe.
+3. Confira com `gh api repos/<org>/<repo> --jq .permissions.push`, que deve responder `true`. Se responder `false`, peça para quem convidou escrever na central dele "dá acesso de edição para <usuário>". Com a conta da equipe, se não responder `true`, confira com `gh api user --jq .login` se a conta ligada é mesmo a da equipe.
 
 ## 4. Pasta de trabalho na Mesa
 
 1. Descubra o caminho da Mesa. No Mac é `~/Desktop`. No Windows, confira se é `%USERPROFILE%\Desktop` ou se está dentro do OneDrive.
-2. Se já existir uma pasta `central-de-comando` na Mesa, pergunte antes de mexer, com as opções "Usar a que já existe", "Guardar a antiga com outro nome" e "Não sei".
-3. Rode `gh repo clone <org>/central-de-comando "<Mesa>/central-de-comando"`.
-4. Confira que `git -C "<Mesa>/central-de-comando" pull` funciona.
+2. Se já existir uma pasta `central-de-comando` na Mesa, veja de onde ela é com `git -C "<Mesa>/central-de-comando" remote get-url origin`. Se já for a `<org>/<repo>`, use essa mesma e só atualize. Se for outra, pergunte antes de mexer, com as opções "Guardar a antiga com outro nome" e "Não sei".
+3. Rode `gh repo clone <org>/<repo> "<Mesa>/central-de-comando"`.
+4. Confira que `git -C "<Mesa>/central-de-comando" pull` funciona e que `git -C "<Mesa>/central-de-comando" remote get-url origin` aponta para `<org>/<repo>`.
 
 ## 5. Primeira conversa
 
