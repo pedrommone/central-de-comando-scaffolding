@@ -1,6 +1,6 @@
 ---
 name: geral-entrar-na-central
-description: Coloca uma pessoa convidada dentro da Central de Comando da equipe dela. Cria e conecta o GitHub, aceita o convite da organização e deixa a pasta de trabalho na Mesa. Normalmente é baixada pelo prompt de CONVIDAR.md, que já traz o nome da organização. Use também quando pedirem "fui convidado para a central", "entrei na equipe" ou "quero a central da equipe neste computador".
+description: Coloca uma pessoa convidada dentro da Central de Comando da equipe dela. Conecta o GitHub, com uma conta própria ou com a mesma conta da equipe, aceita o convite da organização e deixa a pasta de trabalho na Mesa. Normalmente é baixada pelo prompt de CONVIDAR.md, que já traz o nome da organização. Use também quando pedirem "fui convidado para a central", "entrei na equipe" ou "quero a central da equipe neste computador".
 ---
 
 # Entrar na central da equipe
@@ -26,19 +26,31 @@ description: Coloca uma pessoa convidada dentro da Central de Comando da equipe 
 
 Antes do primeiro passo, explique em três frases: a central da equipe é uma pasta na Mesa, com uma cópia guardada no espaço da empresa na internet; ela pede o que precisa do jeito dela e o Claude faz; o que ela fizer fica guardado para a equipe toda, e o que a equipe já ensinou à central passa a valer para ela também. Leva uns 15 minutos.
 
-## 1. Qual é a organização?
+## 1. Qual é a organização e qual é a conta?
 
 O prompt do convite traz o nome da organização (`<org>`). Se não trouxer, pergunte quem convidou e peça o nome que aparece no e-mail do GitHub ("invited you to join the <org> organization").
 
+O prompt também diz qual conta do GitHub usar:
+
+- **uma conta só dela**, ou nada escrito: siga todos os passos;
+- **a mesma conta da equipe** (`<usuario>`): ela não cria conta nem recebe convite. Quem convidou libera este computador de longe.
+
+Se ela disser que a equipe usa uma conta só, mas o prompt não trouxer qual, peça o nome da conta a quem convidou.
+
 ## 2. GitHub
 
-Baixe a skill `geral-criar-github` da matriz e siga inteira. Se ela ainda não tem conta, a conta precisa ser criada com o mesmo e-mail em que recebeu o convite.
+Baixe a skill `geral-criar-github` da matriz.
+
+- Conta só dela: siga inteira. Se ela ainda não tem conta, a conta precisa ser criada com o mesmo e-mail em que recebeu o convite.
+- Mesma conta da equipe: vá direto ao passo 3 de lá, na parte "Com a conta da equipe".
 
 ## 3. Aceitar o convite
 
+Com a mesma conta da equipe, não há convite: faça só o item 3.
+
 1. Abra https://github.com/orgs/<org>/invitation para ela e guie: clicar em "Join <org>" (entrar no espaço da empresa). O botão "Join @<org>" do e-mail do GitHub leva ao mesmo lugar.
 2. Se a página disser que não há convite, confira qual conta está conectada com `gh api user --jq .login`. Peça para quem convidou conferir o usuário ou e-mail usado no convite e espere o convite chegar antes de seguir.
-3. Confira com `gh api repos/<org>/central-de-comando --jq .permissions.push`, que deve responder `true`. Se responder `false`, peça para quem convidou escrever na central dele "dá acesso de edição para <usuário>".
+3. Confira com `gh api repos/<org>/central-de-comando --jq .permissions.push`, que deve responder `true`. Se responder `false`, peça para quem convidou escrever na central dele "dá acesso de edição para <usuário>". Com a conta da equipe, se não responder `true`, confira com `gh api user --jq .login` se a conta ligada é mesmo a da equipe.
 
 ## 4. Pasta de trabalho na Mesa
 

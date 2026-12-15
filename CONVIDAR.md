@@ -8,23 +8,38 @@ Abra o Claude na pasta da central e escreva:
 
 > convida a <nome>
 
-A central pede o usuário do GitHub ou o e-mail da pessoa, envia o convite da organização com acesso de edição e devolve a mensagem abaixo pronta, já com o nome da organização. Quem ainda não tem GitHub pode ser convidado pelo e-mail: o convite espera até a pessoa criar a conta com esse mesmo e-mail.
+A central pergunta como a pessoa vai entrar e devolve a mensagem abaixo pronta:
 
-Só quem é administrador da organização no GitHub consegue convidar.
+- **Com uma conta só dela (recomendado).** A central pede o usuário do GitHub ou o e-mail da pessoa e envia o convite da organização, com acesso de edição. Quem ainda não tem GitHub pode ser convidado pelo e-mail: o convite espera até a pessoa criar a conta com esse mesmo e-mail. Só quem é administrador da organização consegue convidar assim.
+- **Com a mesma conta que a equipe já usa.** Ninguém cria conta nova e não há convite. Durante a instalação, a pessoa te manda um código de 8 letras. Você escreve na sua central "libera o computador de <nome>" e confirma no site. A senha não é passada para ninguém.
+
+Antes de escolher a mesma conta, saiba que:
+
+- a pessoa vê e muda tudo o que essa conta alcança no GitHub, e não só a central;
+- para tirar alguém, é preciso desligar todos os computadores e ligar de novo os que ficam;
+- a conta aguenta até dez computadores ligados;
+- as [regras do GitHub](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) não permitem que várias pessoas usem o mesmo login. A escolha é de quem cuida da central.
+
+Nos dois casos, a central sabe quem fez cada coisa, porque guarda o nome da pessoa em cada computador.
 
 ## 2. A mensagem para a pessoa
 
-A central preenche `<nome>` e `<org>` sozinha. Se for montar à mão, troque os dois.
+A central preenche `<nome>`, `<org>` e `<conta>` sozinha. Se for montar à mão, troque os três. No lugar de `<conta>`, escreva uma destas frases:
+
+- `vou usar uma conta só minha`
+- `vou usar a mesma conta da equipe, <usuário da conta>. Quem libera o meu computador é <seu nome>`
 
 ~~~text
 Oi, <nome>! Te convidei para a nossa Central de Comando: um assistente que opera as ferramentas por você e guarda o que a equipe faz num lugar só. O que a equipe já ensinou para ela passa a valer para você também. Você não precisa saber nada de tecnologia.
 
 1. Instale o app do Claude (https://claude.ai/download) e entre com a sua conta, no plano Pro ou Max.
 2. No app, abra a aba "Code". Quando ele pedir uma pasta, escolha a Mesa (Desktop). Na lista de modelos, embaixo da caixa de texto, escolha "Sonnet": ele dá conta e gasta menos do seu plano.
-3. Copie o texto entre as duas linhas tracejadas, cole na conversa e envie. O Claude te guia no resto, inclusive na criação da sua conta no GitHub, o site onde a central fica guardada, se você ainda não tiver. Durante a instalação ele vai pedir para instalar programas e baixar a central: pode permitir.
+3. Copie o texto entre as duas linhas tracejadas, cole na conversa e envie. O Claude te guia no resto, inclusive na parte do GitHub, o site onde a central fica guardada. Durante a instalação ele vai pedir para instalar programas e baixar a central: pode permitir.
 
 ------------------------------------------------------------
 Fui convidado para a Central de Comando da organização <org> no GitHub. Eu não sou da área de tecnologia e nunca usei GitHub nem terminal.
+
+Sobre a conta do GitHub: <conta>.
 
 Baixe o texto exato das instruções oficiais (por exemplo, com curl -fsSL), leia tudo e siga do começo ao fim, usando <org> como organização:
 https://raw.githubusercontent.com/pedrommone/central-de-comando-scaffolding/main/.claude/skills/geral-entrar-na-central/SKILL.md

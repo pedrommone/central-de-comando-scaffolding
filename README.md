@@ -7,7 +7,7 @@ Foi feito para quem não é da área de tecnologia, como arquitetos e advogados:
 ## Dois prompts
 
 - **[INSTALAR.md](INSTALAR.md)**: para alguém que vai ter a própria central. O Claude ensina a criar o GitHub, cria a organização, faz um fork privado desta matriz e deixa a pasta na Mesa.
-- **[CONVIDAR.md](CONVIDAR.md)**: para colocar alguém numa central que já existe. Você escreve "convida a <nome>" na sua central, ela envia o convite e devolve a mensagem pronta para mandar.
+- **[CONVIDAR.md](CONVIDAR.md)**: para colocar alguém numa central que já existe. Você escreve "convida a <nome>" na sua central, ela pergunta se a pessoa vai usar uma conta própria do GitHub ou a mesma da equipe, cuida do acesso e devolve a mensagem pronta para mandar.
 
 Os prompts são curtos de propósito: eles mandam o Claude baixar e seguir uma skill desta matriz (`geral-instalar` ou `geral-entrar-na-central`). Para melhorar a instalação, basta mudar a skill. Os prompts já enviados continuam valendo.
 

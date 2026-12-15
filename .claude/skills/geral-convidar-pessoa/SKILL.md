@@ -1,28 +1,51 @@
 ---
 name: geral-convidar-pessoa
-description: Convida uma pessoa para a central desta equipe. Envia o convite da organização no GitHub com acesso de edição à central e escreve a mensagem pronta, com o prompt de entrada, para mandar por WhatsApp ou e-mail. Use quando pedirem "convida a Ana", "quero colocar alguém na central", "adiciona a Beatriz na equipe", "dá acesso de edição para fulano" ou chamarem /geral-convidar-pessoa.
+description: Convida uma pessoa para a central desta equipe, com uma conta própria do GitHub ou com a mesma conta que a equipe já usa. Envia o convite, escreve a mensagem pronta para mandar por WhatsApp ou e-mail e libera o computador de quem vai usar a mesma conta. Use quando pedirem "convida a Ana", "quero colocar alguém na central", "adiciona a Beatriz na equipe", "dá acesso de edição para fulano", "vamos usar a mesma conta", "libera o computador da Ana", "a Ana me mandou um código" ou chamarem /geral-convidar-pessoa.
 ---
 
 # Convidar uma pessoa
 
-Só quem é administrador da organização no GitHub pode convidar.
+Se a pessoa pediu para liberar um computador ou recebeu um código, vá direto para o passo 8.
 
-## 1. Organização e permissão
+## 1. Conta própria ou a mesma conta?
+
+Pergunte o nome de quem vai entrar e, com a ferramenta de perguntas, "Como <nome> vai entrar na central?":
+
+- "Com uma conta só dela" (recomendado): ela cria uma conta gratuita no GitHub, uma vez só. Dá para tirar uma pessoa sem mexer com as outras.
+- "Com a mesma conta que eu uso": ninguém cria conta nova.
+- "Qual é a diferença?": explique com as frases acima e as de baixo, e pergunte de novo.
+
+Se o `contexto.md` disser que a equipe usa uma conta só, ofereça essa opção primeiro.
+
+**Conta só dela:** siga do passo 2 ao 7.
+
+**Mesma conta:** antes, conte em linguagem simples e confirme com "Pode" e "Prefiro uma conta só dela":
+
+- <nome> vai poder ver e mudar tudo o que a sua conta do GitHub alcança, e não só a central;
+- para tirar uma pessoa depois, é preciso desligar todos os computadores e ligar de novo os que ficam;
+- a conta aguenta até dez computadores ligados;
+- as regras do GitHub não permitem que várias pessoas usem o mesmo login. A escolha é de quem cuida da central.
+
+Com o "Pode", descubra o nome da conta (`gh api user --jq .login`) e vá para o passo 6. Não precisa de convite nem de ser administrador.
+
+## 2. Organização e permissão
+
+Só quem é administrador da organização no GitHub pode convidar com conta própria.
 
 1. Descubra a organização e o repositório: `gh repo view --json owner,name --jq '.owner.login + "/" + .name'`.
 2. Confira o papel de quem está pedindo: `gh api user/memberships/orgs/<org> --jq .role`. Se não for `admin`, diga quem pode convidar (veja o responsável em `contexto.md`) e pare.
 3. Se algum comando abaixo der erro de permissão, rode `gh auth refresh -h github.com -s admin:org` e guie a autorização: abra https://github.com/login/device para ela, passe o código e peça para clicar em "Authorize" (autorizar).
 
-## 2. Quem será convidado
+## 3. Quem será convidado
 
-Pergunte o nome da pessoa e, com a ferramenta de perguntas, "Ela já tem conta no GitHub?" ("Não", "Sim", "Não sei"). Com "Não" ou "Não sei", use o e-mail. Você precisa de:
+Com a ferramenta de perguntas, pergunte "Ela já tem conta no GitHub?" ("Não", "Sim", "Não sei"). Com "Não" ou "Não sei", use o e-mail. Você precisa de:
 
 - o nome de usuário no GitHub, se ela já tem conta; ou
 - o e-mail dela, se ainda não tem conta. O convite fica esperando até ela criar a conta com esse mesmo e-mail.
 
 Antes de enviar, confirme com a ferramenta de perguntas: "Vou convidar <nome> (<usuário ou e-mail>) para a nossa central. Ela vai poder ver e mudar tudo o que está guardado. Pode?", com as opções "Pode" e "Ainda não".
 
-## 3. Equipe com acesso à central
+## 4. Equipe com acesso à central
 
 O acesso vem de uma equipe do GitHub chamada `central`, com permissão de edição no repositório.
 
@@ -31,7 +54,7 @@ O acesso vem de uma equipe do GitHub chamada `central`, com permissão de ediç�
    - `gh api -X POST orgs/<org>/teams -f name=central -f privacy=closed --jq .id`
    - `gh api -X PUT orgs/<org>/teams/central/repos/<org>/<repo> -f permission=push`
 
-## 4. Enviar o convite
+## 5. Enviar o convite
 
 - Com usuário: `gh api -X POST orgs/<org>/invitations -F invitee_id=$(gh api users/<usuario> --jq .id) -F 'team_ids[]=<id da equipe>'`
 - Com e-mail: `gh api -X POST orgs/<org>/invitations -f email=<email> -F 'team_ids[]=<id da equipe>'`
@@ -39,13 +62,36 @@ O acesso vem de uma equipe do GitHub chamada `central`, com permissão de ediç�
 
 O convite vale por 7 dias. Os pendentes aparecem em `gh api orgs/<org>/invitations`. Para reenviar, cancele o antigo e mande de novo.
 
-## 5. Mensagem pronta
+## 6. Mensagem pronta
 
-Pegue a mensagem de [CONVIDAR.md](../../../CONVIDAR.md), troque `<org>` pelo nome da organização e `<nome>` pelo nome da pessoa. Mostre a mensagem inteira num bloco fácil de copiar e diga: "Copie e mande para <nome> pelo WhatsApp ou por e-mail."
+Pegue a mensagem de [CONVIDAR.md](../../../CONVIDAR.md) e troque:
+
+- `<org>` pelo nome da organização e `<nome>` pelo nome da pessoa;
+- `<conta>` por "vou usar uma conta só minha" ou por "vou usar a mesma conta da equipe, <usuario>. Quem libera o meu computador é <quem convidou>".
+
+Mostre a mensagem inteira num bloco fácil de copiar e diga: "Copie e mande para <nome> pelo WhatsApp ou por e-mail."
 
 Não envie a mensagem você mesmo, a menos que a pessoa peça e exista uma ferramenta conectada para isso.
 
-## 6. Registrar
+Com a mesma conta, avise também: "Quando <nome> estiver instalando, vai te mandar um código. Aí é só escrever aqui 'libera o computador de <nome>'. Não passe a sua senha para ela: não precisa."
 
-1. Adicione a pessoa em "Pessoas" no `contexto.md`, com "convidada em AAAA-MM-DD por <quem convidou>".
+## 7. Registrar
+
+1. Adicione a pessoa em "Pessoas" no `contexto.md`, com "convidada em AAAA-MM-DD por <quem convidou>". Com a mesma conta, acrescente "usa a conta da equipe" e anote em "Ferramentas e acessos": "GitHub: a equipe usa uma conta só (<usuario>)".
 2. Anote em `aprendizados.md` e guarde no GitHub com a mensagem `Convida <nome>`.
+
+## 8. Liberar o computador de quem usa a mesma conta
+
+O computador novo mostra um código de 8 letras, e quem tem a conta confirma no site. Assim a senha não sai das mãos dela. Quem digita esse código dá acesso à conta, então confira antes.
+
+1. Pergunte "Esse código acabou de chegar, e foi <nome> mesmo quem mandou?", com as opções "Sim, estamos nos falando agora" e "Não tenho certeza". Sem certeza, não siga: peça para ligar para ela antes.
+2. Abra https://github.com/login/device no navegador da pessoa e guie, um passo por vez:
+   - conferir se a conta que aparece na tela é `<usuario>`;
+   - digitar o código, clicar em "Continue" (continuar) e depois em "Authorize github" (autorizar).
+   - Se o site avisar para não usar código de outra pessoa, explique: "É um aviso contra golpe. Aqui pode, porque foi você que combinou com <nome>."
+3. O código vale 15 minutos. Se passou, peça para <nome> escrever "gera outro código" na conversa dela.
+4. Diga: "Pronto. Pode avisar <nome> que está liberado."
+
+### Tirar alguém da conta compartilhada
+
+Não dá para desligar um computador só. Confirme com a pessoa e guie: abrir https://github.com/settings/applications, clicar em "GitHub CLI" e em "Revoke" (retirar o acesso). Todos os computadores saem, inclusive este. Depois, ligue de novo este e os que ficam, com o passo 3 de `geral-criar-github`, e sugira uma conta própria para cada um.

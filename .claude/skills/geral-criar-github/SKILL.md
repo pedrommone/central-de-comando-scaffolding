@@ -5,7 +5,7 @@ description: Ajuda uma pessoa leiga, um passo por vez e sem termos técnicos, a 
 
 # Criar e conectar o GitHub
 
-O GitHub é onde a central fica guardada na internet, com o histórico de tudo. Cada pessoa precisa de uma conta própria e gratuita. Diga a ela: "O GitHub é o site onde a central fica guardada. Você cria a conta uma vez e quase não volta lá: quem usa no dia a dia sou eu."
+O GitHub é onde a central fica guardada na internet, com o histórico de tudo. O normal é cada pessoa ter uma conta própria e gratuita. Se a equipe usa uma conta só, ninguém cria conta: vá direto ao passo 3, na parte "Com a conta da equipe". Nos outros casos, diga a ela: "O GitHub é o site onde a central fica guardada. Você cria a conta uma vez e quase não volta lá: quem usa no dia a dia sou eu."
 
 ## Como falar com a pessoa
 
@@ -61,3 +61,13 @@ Esta parte é sua. Ela só confirma no site. Diga: "Agora eu ligo este computado
    - `git config --global user.name "<nome dela>"`
    - `git config --global user.email "<id>+<usuario>@users.noreply.github.com"`, com o `<id>` de `gh api user --jq .id`.
 5. Confira com `gh auth status` e diga: "Pronto, este computador já está ligado à sua conta."
+
+### Com a conta da equipe
+
+Siga os mesmos cinco itens, com estas diferenças:
+
+- **Antes do item 2**, pergunte "Você consegue falar com <quem convidou> agora? Leva dois minutos.", com as opções "Sim" e "Agora não". Se não der, pare e diga: "Sem problema. Quando puderem, volte nesta conversa e escreva 'pode continuar'."
+- **No item 2**, não abra o site neste computador. Mostre a mensagem pronta para ela mandar a <quem convidou>: "Meu código para entrar na central é <código>. Escreva na sua central: libera o computador de <nome>. Ele vale por 15 minutos." Espere a liberação. Se o código vencer ou ela pedir outro, rode o comando de novo.
+- **Nunca** peça a senha da conta, nem por mensagem. Quem confirma é quem já usa a conta.
+- **No item 4**, o `user.name` é o nome **dela**, e nunca o da conta. É por ele que a central sabe quem está falando e quem fez cada coisa.
+- **No item 5**, confira com `gh api user --jq .login` se a conta ligada é a da equipe. Se aparecer outra, rode `gh auth switch --hostname github.com --user <usuario>`. Diga: "Pronto, este computador já está ligado à conta da equipe."
